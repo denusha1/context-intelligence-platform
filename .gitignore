@@ -9,6 +9,8 @@ node_modules/
 out/
 coverage/
 npm-debug.log*
+*.tsbuildinfo
+frontend/next-env.d.ts
 
 # Python
 __pycache__/
@@ -17,6 +19,7 @@ __pycache__/
 venv/
 .pytest_cache/
 .ruff_cache/
+*.egg-info/
 htmlcov/
 
 # Editors and OS

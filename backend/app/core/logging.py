@@ -1,5 +1,5 @@
-import logging
 import json
+import logging
 from datetime import UTC, datetime
 
 from app.core.config import get_settings
@@ -21,4 +21,9 @@ class JsonFormatter(logging.Formatter):
 def configure_logging() -> None:
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())
-    logging.basicConfig(level=get_settings().log_level.upper(), handlers=[handler,])
+    logging.basicConfig(
+        level=get_settings().log_level.upper(),
+        handlers=[
+            handler,
+        ],
+    )

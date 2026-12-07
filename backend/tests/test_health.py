@@ -21,8 +21,9 @@ def test_readiness_without_database_configuration(monkeypatch) -> None:
 
 
 def test_readiness_returns_unavailable_when_database_fails(monkeypatch) -> None:
-    from app.api.v1 import health
     from sqlalchemy.exc import OperationalError
+
+    from app.api.v1 import health
 
     def fail_check() -> bool:
         raise OperationalError("SELECT 1", {}, RuntimeError("unavailable"))
