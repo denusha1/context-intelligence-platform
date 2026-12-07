@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     backend_cors_origins: str = "http://localhost:3000"
     database_url: str | None = None
+    database_pool_size: int = 5
+    database_max_overflow: int = 10
+    database_pool_timeout: int = 30
+    database_pool_recycle: int = 1800
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

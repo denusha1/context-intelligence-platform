@@ -45,3 +45,13 @@ backend/.venv/bin/uvicorn app.main:app --app-dir backend --reload
 Run backend checks with `cd backend && ../backend/.venv/bin/pytest` and `../backend/.venv/bin/ruff check .`. Run frontend checks with `cd frontend && npm run lint`, `npm run typecheck`, and `npm run build`.
 
 For native backend readiness with a database, provide `DATABASE_URL`. Without it, readiness checks only that the API process is available.
+
+## Database schema
+
+The local Compose PostgreSQL service creates a development-only `auth.users` stub on first initialization. Existing PostgreSQL volumes do not rerun the init script. From the repository root, apply the application schema with:
+
+```sh
+DATABASE_URL='postgresql+psycopg://cip:cip-local-only@localhost:5432/cip' backend/.venv/bin/alembic -c backend/alembic.ini upgrade head
+```
+
+For Supabase, set `DATABASE_URL` to its PostgreSQL connection URL and run the same Alembic upgrade. Application migrations never create or alter Supabase Auth tables. See [Database design](DATABASE_DESIGN.md) for schema, constraints, and isolated integration test setup.
