@@ -1,0 +1,7 @@
+# Use with: docker compose -f docker-compose.yml -f docker-compose.supabase.yml up --build
+# The override removes the local PostgreSQL dependency while retaining Redis.
+services:
+  backend:
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL to your Supabase PostgreSQL URL}
+    depends_on: !reset []
