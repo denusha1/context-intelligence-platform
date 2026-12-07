@@ -1,6 +1,6 @@
 # Context Intelligence Platform
 
-Foundation for an enterprise knowledge and project intelligence platform. The initial release is a modular monorepo with an independently maintainable Next.js frontend and FastAPI backend. AI retrieval and integrations are intentionally left for later prompts.
+AI-powered enterprise project knowledge intelligence platform. This foundation is a modular monorepo with an independently maintainable Next.js frontend and FastAPI backend. AI retrieval and integrations are intentionally left for later prompts.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ Foundation for an enterprise knowledge and project intelligence platform. The in
 
 4. Open the frontend at <http://localhost:3000> and API docs at <http://localhost:8000/docs>.
 
-Compose uses local PostgreSQL and Redis by default. For Supabase-managed PostgreSQL, set `DATABASE_URL` to the Supabase connection string and use the documented external-database profile/configuration in [Development setup](docs/DEVELOPMENT_SETUP.md); local Postgres should not also be started.
+Compose uses local PostgreSQL and Redis by default. For Supabase-managed PostgreSQL, set `DATABASE_URL` to the Supabase connection string and use the Compose override in [Development setup](docs/DEVELOPMENT_SETUP.md); local Postgres should not also be started.
 
 ## Repository map
 
@@ -22,6 +22,4 @@ Compose uses local PostgreSQL and Redis by default. For Supabase-managed Postgre
 - `backend/` — FastAPI modular monolith, persistence foundation, and tests.
 - `infrastructure/` — Dockerfiles and Compose configuration.
 - `docs/` — architecture and setup decisions.
-- `scripts/` — local developer helpers.
-
 See [Development setup](docs/DEVELOPMENT_SETUP.md), [Architecture](docs/ARCHITECTURE.md), and [Technology stack](docs/TECHNOLOGY_STACK.md) for details.
