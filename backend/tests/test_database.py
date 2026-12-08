@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 import pytest
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import inspect, text
+from sqlalchemy import inspect, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -52,6 +52,20 @@ def test_profile_creation_uses_supabase_user_id(database_session: Session) -> No
     assert profile.full_name == "Ari Engineer"
     assert profile.id is not None
     assert profile.created_at.tzinfo is not None
+
+
+def test_profile_row_policy_only_exposes_the_current_user(database_session: Session) -> None:
+    own_profile = add_profile(database_session, "Current User")
+    other_profile = add_profile(database_session, "Other User")
+    database_session.execute(text("SET LOCAL ROLE authenticated"))
+    database_session.execute(
+        text("SELECT set_config('request.jwt.claim.sub', :user_id, true)"),
+        {"user_id": str(own_profile.id)},
+    )
+
+    visible_ids = set(database_session.scalars(select(Profile.id)))
+    assert visible_ids == {own_profile.id}
+    assert other_profile.id not in visible_ids
 
 
 def test_user_can_join_multiple_organizations(database_session: Session) -> None:

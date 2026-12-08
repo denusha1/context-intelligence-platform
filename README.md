@@ -22,4 +22,4 @@ Compose uses local PostgreSQL and Redis by default. For Supabase-managed Postgre
 - `backend/` — FastAPI modular monolith, persistence foundation, and tests.
 - `infrastructure/` — Dockerfiles and Compose configuration.
 - `docs/` — architecture and setup decisions.
-See [Development setup](docs/DEVELOPMENT_SETUP.md), [Database design](docs/DATABASE_DESIGN.md), [Architecture](docs/ARCHITECTURE.md), and [Technology stack](docs/TECHNOLOGY_STACK.md) for details.
+See [Development setup](docs/DEVELOPMENT_SETUP.md), [Database design](docs/DATABASE_DESIGN.md), [Authentication and sessions](docs/AUTHENTICATION.md), [Architecture](docs/ARCHITECTURE.md), and [Technology stack](docs/TECHNOLOGY_STACK.md) for details.

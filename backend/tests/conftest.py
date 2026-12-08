@@ -45,6 +45,21 @@ def test_database_engine() -> Iterator[Engine]:
         # This auth.users stub is test-only; application migrations never manage Supabase auth.
         connection.execute(text("CREATE SCHEMA IF NOT EXISTS auth"))
         connection.execute(text("CREATE TABLE IF NOT EXISTS auth.users (id UUID PRIMARY KEY)"))
+        connection.execute(
+            text(
+                "CREATE OR REPLACE FUNCTION auth.uid() RETURNS UUID "
+                "LANGUAGE sql STABLE AS $$ "
+                "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::UUID $$"
+            )
+        )
+        connection.execute(
+            text(
+                "DO $block$ BEGIN CREATE ROLE authenticated NOLOGIN; "
+                "EXCEPTION WHEN duplicate_object THEN NULL; END $block$"
+            )
+        )
+        connection.execute(text("GRANT USAGE ON SCHEMA auth TO authenticated"))
+        connection.execute(text("GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated"))
 
     backend_dir = Path(__file__).resolve().parents[1]
     alembic_config = Config(str(backend_dir / "alembic.ini"))

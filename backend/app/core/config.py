@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     database_max_overflow: int = 10
     database_pool_timeout: int = 30
     database_pool_recycle: int = 1800
+    supabase_url: str | None = None
+    supabase_jwks_url: str | None = None
+    supabase_jwt_issuer: str | None = None
+    supabase_jwt_audience: str = "authenticated"
+    supabase_jwt_secret: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
